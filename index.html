@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="site-data.js"></script>
 <title>一品香火鍋</title>
 <meta name="claude:search" content="一品香火鍋的形象網站，靈感來自沉浸式 3D 滾動網站。導覽列左上角是可在後台更換的 logo 圖片，開場畫面中央有一個金色浮雕立體 logo 懸浮旋轉，以 WebGL 即時打光。往下滾動時，鏡頭穿過懸浮在不同深度的辣椒、花椒、燈籠與蒸氣，焦點外的物件會模糊，形成景深視差效果，最後停在冒著熱氣、以 WebGL 即時渲染的一品香 3D 金色火鍋前。懸浮物件可以在後台新增、改名、調整數量大小、換成圖片或 GLB 3D 模型或刪除，並附有一個可修改店家資料、菜單與圖片的後台頁面。導覽列的鍋底、菜單與營業資訊各自是獨立的分頁，營業資訊頁可列出多間門店，每間店左邊是店面照片、右邊是地址與營業時間，菜單以可左右翻閱、點擊放大的菜單圖片呈現。頁面還有鍋底介紹、菜單、營業資訊與訂位表單，整體是炭黑配霧金箔的朦朧風格，霧氣在黑暗中緩緩流動。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,13 +14,13 @@
    PICTURE: 固定 3D 舞台，香料懸浮在不同深度，焦平面外模糊；終點是九宮格紅湯鍋
    COLOUR and TYPE: 炭黑 #1b1a18、霧金箔 #cfa548、象牙白文字，紅色只留在 logo 印章；黑色場景中流動的霧氣；Noto Serif TC 900 + Noto Sans TC
    LAYOUT: 全螢幕滾動場景 + 角落 HUD，之後轉成正常排版的菜單、訂位、頁尾 */
-:root{color-scheme:dark;--bg:#121110;--bg2:#1c1b19;--ink:#efe7d4;--mute:#a59c8a;--red:#b3241b;--hot:#d9b25e;--gold:#cfa548;--line:rgba(207,165,72,.2);--gm:linear-gradient(135deg,#f3dc9c 0%,#cfa548 48%,#8c6a28 100%)}
+:root{color-scheme:dark;--fh:"Noto Serif TC",serif;--fb:"Noto Sans TC",system-ui,sans-serif;--bg:#121110;--bg2:#1c1b19;--ink:#efe7d4;--mute:#a59c8a;--red:#b3241b;--hot:#d9b25e;--gold:#cfa548;--line:rgba(207,165,72,.2);--gm:linear-gradient(135deg,#f3dc9c 0%,#cfa548 48%,#8c6a28 100%)}
 body::before{content:"";position:fixed;inset:0;z-index:95;pointer-events:none;opacity:.03;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Noto Serif TC",serif;font-weight:900;line-height:1.1;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--fb);overflow-x:clip}
+h1,h2,h3{font-family:var(--fh);font-weight:900;line-height:1.1;margin:0;text-wrap:balance}
 a{color:inherit}
 .band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
@@ -30,7 +31,7 @@ a{color:inherit}
 
 <style>
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(4vw,16px);background:linear-gradient(var(--bg),transparent)}
-.logo{display:flex;align-items:center;gap:10px;font:900 20px "Noto Serif TC",serif;text-decoration:none}
+.logo{display:flex;align-items:center;gap:10px;font:900 20px var(--fh);text-decoration:none}
 .navlogo{display:block;height:56px;width:auto;max-width:240px;object-fit:contain;object-position:left center}
 @media(max-width:600px){.navlogo{height:44px;max-width:170px}}
 .foot{align-items:center}.footlogo{height:48px}
@@ -42,9 +43,11 @@ a{color:inherit}
 .nav .book[aria-current=page]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold)}
 .nav .book{color:var(--bg);background:var(--gm);padding:10px 18px;border-radius:999px;font-weight:700}
 @media(max-width:600px){.nav{padding:10px 12px;gap:8px}.nav nav{gap:2px 12px;font-size:14px;justify-content:flex-end}}
-.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:22px;color:#f1dcc0;background:#5c100d;text-decoration:none;font-size:15px;font-weight:500;border:1px solid #8c1d16;border-radius:999px;padding:9px 18px;min-height:44px;box-shadow:0 6px 18px rgba(92,16,13,.35)}
+.back{display:inline-flex;align-items:center;gap:5px;margin-bottom:22px;color:#f1dcc0;background:#5c100d;text-decoration:none;font-size:13px;font-weight:500;border:1px solid #8c1d16;border-radius:999px;padding:6px 14px;min-height:34px;box-shadow:0 4px 12px rgba(92,16,13,.35)}
 .back:hover,.back:focus-visible{color:#fff3e0;background:#7a1712;border-color:#b3241b}
-.brandtxt{font:900 20px "Noto Serif TC",serif;color:var(--ink)}
+.wrap>.back{display:flex;width:fit-content;margin-left:auto}
+@media(max-width:600px){.back{font-size:12px;padding:4px 11px;min-height:28px;gap:4px;margin-bottom:16px;box-shadow:0 3px 8px rgba(92,16,13,.3)}}
+.brandtxt{font:900 20px var(--fh);color:var(--ink)}
 </style>
 <header class="nav">
   <a class="logo" href="#top" aria-label="回到首頁"><img class="navlogo" id="navLogo" src="logo-color.webp" alt="一品香火鍋"></a>
@@ -74,7 +77,7 @@ a{color:inherit}
 .ch p{margin:14px 0 0;color:var(--ink);font-size:17px;text-shadow:0 2px 14px #000}
 .ch .k{color:var(--gold);font-size:15px;margin-bottom:10px}
 .hud{position:absolute;inset:auto max(4vw,16px) 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;font-size:14px;color:var(--mute);pointer-events:none}
-.temp b{display:block;font:900 clamp(30px,4vw,44px) "Noto Serif TC",serif;background:var(--gm);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;line-height:1}
+.temp b{display:block;font:900 clamp(30px,4vw,44px) var(--fh);background:var(--gm);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;line-height:1}
 .bar{flex:1;max-width:260px;height:2px;background:var(--line);margin-bottom:8px;position:relative}
 .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--gm)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -112,7 +115,7 @@ a{color:inherit}
 .nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
 .nx a{display:grid;gap:6px;align-content:end;min-height:170px;padding:22px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s}
 .nx a:hover,.nx a:focus-visible{border-color:var(--gold);transform:translateY(-3px)}
-.nx b{font:900 24px "Noto Serif TC",serif}
+.nx b{font:900 24px var(--fh)}
 .nx span{color:var(--mute);font-size:15px}
 .nx i{font-style:normal;color:var(--gold);font-size:14px}
 @media(max-width:760px){.nx{grid-template-columns:minmax(0,1fr)}.nx a{min-height:120px}}
@@ -176,11 +179,15 @@ body:not([data-view=visit]) #visit{display:none}
 .broth.has-img::before{opacity:.55}
 .bimg{position:absolute;right:22px;top:22px;width:clamp(120px,46%,180px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 18px 40px rgba(0,0,0,.55);background:#141311}
 .bimg img{display:block;width:100%;height:100%;object-fit:cover}
+.bimg.cut{border-radius:0;overflow:visible;box-shadow:none;background:none}
+.bimg.cut img{object-fit:contain;filter:drop-shadow(0 16px 22px rgba(0,0,0,.55))}
 .broth p{position:relative;color:var(--mute);margin:8px 0 0}
-.lvl{position:relative;display:flex;gap:5px;margin-top:16px}
+.lvl{position:relative;display:flex;align-items:center;gap:5px;margin-top:16px}
+.lvl b{font-weight:500;font-size:13px;letter-spacing:.12em;color:var(--mute,#a39a8c);margin-right:8px;line-height:1}
 .lvl i{width:22px;height:6px;border-radius:3px;background:var(--line)}
 .lvl i.f{background:var(--gm)}
-.note{font-size:13px;color:var(--mute);margin-top:28px}
+.note{font-size:13px;color:var(--mute);margin-top:28px;white-space:pre-line}
+.note:empty{display:none}
 @media(max-width:860px){.grid3{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band intro" id="broth">
@@ -200,7 +207,7 @@ body:not([data-view=visit]) #visit{display:none}
 .tabs button:focus-visible,.form :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .dishes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:28px}
 .dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.dish h3{font-size:20px;font-family:"Noto Sans TC",sans-serif;font-weight:700}
+.dish h3{font-size:20px;font-family:var(--fb);font-weight:700}
 .dish .p{color:var(--gold);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dish p{grid-column:1/-1;margin:0;color:var(--mute);font-size:15px}
 .tag{font-size:13px;color:var(--gold);margin-inline-start:8px;font-weight:500;border:1px solid var(--line);border-radius:4px;padding:0 6px}
@@ -222,6 +229,10 @@ body:not([data-view=visit]) #visit{display:none}
 .lb-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;color:var(--mute);font-size:14px}
 .lb-top div{display:flex;gap:8px}
 .lb button{font:500 15px inherit;font-family:inherit;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;min-width:44px;min-height:44px;padding:0 16px;cursor:pointer}
+#lbPrev,#lbNext{display:inline-grid;place-items:center;width:56px;height:56px;padding:0}
+#lbPrev svg,#lbNext svg{display:block}
+#lbX{min-height:56px;padding:0 22px}
+#lbPrev[hidden],#lbNext[hidden]{display:none}
 .lb-v{overflow:auto;display:grid;place-items:center;padding:0 12px 16px}
 .lb-v img{max-width:100%;max-height:calc(100svh - 90px);cursor:zoom-in;display:block}
 .lb-v.z{place-items:start center}.lb-v.z img{max-width:none;max-height:none;width:min(1800px,180vw);cursor:zoom-out}
@@ -266,6 +277,12 @@ input,select{font:16px inherit;font-family:inherit;color:var(--ink);background:v
 .store dl{display:grid;grid-template-columns:5em minmax(0,1fr);gap:22px 18px;margin:0;padding-top:48px;flex:1 1 auto;align-content:end}
 .store dt{color:var(--mute)}.store dd{margin:0}
 @media(max-width:820px){.store{grid-template-columns:minmax(0,1fr)}}
+/* 桌機：店面大圖撐滿右側資訊高度，底邊對齊最後一列（低消） */
+@media(min-width:821px){
+.store .gal{grid-template-rows:minmax(0,1fr);grid-auto-rows:auto;height:100%}
+.store .gal>button,.store .gal>.gal-empty{position:relative;aspect-ratio:auto;min-height:240px}
+.store .gal>button img{position:absolute;inset:0}
+}
 @media(max-width:820px){.visit{grid-template-columns:minmax(0,1fr)}}
 .gal{display:grid;gap:12px}
 .gal button{display:block;padding:0;border:0;background:#141311;border-radius:14px;overflow:hidden;cursor:zoom-in;aspect-ratio:4/3}
@@ -275,7 +292,7 @@ input,select{font:16px inherit;font-family:inherit;color:var(--ink);background:v
 .gal .th4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .gal .th4 button{border-radius:10px}
 .gal-empty{aspect-ratio:4/3;border:1px dashed var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:15px;padding:20px;background:radial-gradient(circle at 50% 40%,rgba(207,165,72,.12),transparent 60%)}
-.gal-empty b{display:block;font:900 22px "Noto Serif TC",serif;color:var(--ink);margin-bottom:6px}
+.gal-empty b{display:block;font:900 22px var(--fh);color:var(--ink);margin-bottom:6px}
 @media(max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="visit">
@@ -305,7 +322,7 @@ input,select{font:16px inherit;font-family:inherit;color:var(--ink);background:v
 .ed .msg{min-height:20px;color:var(--gold)}
 </style>
 <div class="lb" id="lb" hidden role="dialog" aria-label="菜單放大檢視">
-  <div class="lb-top"><span id="lbNum"></span><div><button type="button" id="lbPrev" aria-label="上一頁">‹</button><button type="button" id="lbNext" aria-label="下一頁">›</button><button type="button" id="lbX">關閉</button></div></div>
+  <div class="lb-top"><span id="lbNum"></span><div><button type="button" id="lbPrev" aria-label="上一頁"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="lbNext" aria-label="下一頁"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><button type="button" id="lbX">關閉</button></div></div>
   <div class="lb-v" id="lbV"><img id="lbImg" alt=""></div>
 </div>
 <footer class="foot"><a class="logo" href="#top" aria-label="回到首頁"><img class="navlogo footlogo" id="footLogo" src="logo-color.webp" alt="一品香火鍋"></a><span data-b="footer"></span><a href="#admin" style="color:var(--mute)">後台管理</a></footer>
@@ -368,7 +385,7 @@ textarea{font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:v
       <button type="button" data-t="menu">菜單</button>
       <button type="button" data-t="visit">營業資訊</button>
       <button type="button" data-t="media">圖片素材</button>
-      <button type="button" data-t="backup">備份與還原</button>
+      <button type="button" data-t="backup">發佈與備份</button>
     </nav>
     <main class="adm-main" id="admMain">
       <section data-s="basic"></section>
@@ -397,7 +414,7 @@ textarea{font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:v
         </div>
         <div class="card">
           <h3>火鍋（首頁滾動的終點）</h3>
-          <p class="hint" style="margin:0">預設是一品香的 3D 金色火鍋（public/models/logo.glb）。也可以上傳其他火鍋 GLB 模型測試，40 MB 以內。</p>
+          <p class="hint" style="margin:0">預設是一品香的 3D 彩色火鍋（public/models/pot.glb），附滾湯特效。也可以上傳其他火鍋 GLB 模型測試，40 MB 以內。</p>
           <div class="lp"><label class="up">上傳火鍋 GLB<input type="file" accept=".glb" id="potUp"></label><button class="rs" type="button" id="potReset">還原預設火鍋</button></div>
           <p class="msg" id="potMsg" role="status"></p>
         </div>
@@ -414,10 +431,16 @@ textarea{font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:v
         </div>
       </section>
       <section data-s="backup" hidden>
-        <h2>備份與還原</h2>
-        <p class="hint">這是網站所有文字資料（不含圖片）。之後接上正式後台時，可以直接匯入這份資料。</p>
+        <h2>發佈與備份</h2>
+        <p class="hint">在後台改的內容只存在這台電腦的瀏覽器。要讓所有人看到，請下載發佈檔上傳到 GitHub。</p>
+        <div class="card" style="border-color:rgba(207,165,72,.45)">
+          <h3>發佈到正式網站</h3>
+          <p class="hint" style="margin:0 0 12px">把目前所有修改（文字、字型、菜單、門店與鍋底照片、logo、懸浮物件、3D 模型）打包成一個壓縮檔。解壓縮後，把裡面的 <b>public</b> 資料夾整個拖進 GitHub 上傳，大家就看得到。</p>
+          <div class="tools" style="justify-content:flex-start"><button class="btn2" type="button" id="pubZip" style="background:var(--gm);color:var(--bg);border-color:transparent">下載發佈檔（含圖片與 3D）</button></div>
+          <p class="msg" id="pubMsg" role="status"></p>
+        </div>
         <div class="card">
-          <h3>目前的資料<button class="btn2" type="button" id="bkCopy">複製</button></h3>
+          <h3>目前的文字資料（備份用）<button class="btn2" type="button" id="bkCopy">複製</button></h3>
           <textarea id="bkOut" rows="10" readonly></textarea>
         </div>
         <div class="card">
@@ -428,7 +451,7 @@ textarea{font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:v
         </div>
         <div class="card">
           <h3>還原全部預設</h3>
-          <p class="hint" style="margin:0">清除所有修改，包含上傳的圖片。</p>
+          <p class="hint" style="margin:0">清除這台瀏覽器裡還沒發佈的修改，回到正式網站目前的內容。</p>
           <div class="tools"><button class="btn2" type="button" id="rsAll">還原全部預設</button><button class="btn2 warn" type="button" id="rsYes" hidden>確定清除</button></div>
         </div>
       </section>
@@ -440,6 +463,7 @@ textarea{font:16px/1.5 inherit;font-family:inherit;color:var(--ink);background:v
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="boilingEffect.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -450,6 +474,7 @@ const DEFAULT={
   brand:{name:'一品香',full:'一品香火鍋',seal:'火'},
   footer:'飲酒過量，有害健康 · 禁止酒駕',
   note:'菜色、價格、地址與電話皆為示範內容。',
+  fonts:{head:'noto-serif',body:'noto-sans'},
   chapters:[
     {k:'深夜火鍋 · 自熬鍋底',t:'',p:'從夜色裡走進來，往下滾動，靠近那一鍋紅湯。'},
     {k:'第一層 · 香料',t:'二十七味香料，\n手工炒到出紅油',p:'郫縣豆瓣、二荊條、漢源花椒，每天下午三點開鍋炒料。'},
@@ -482,18 +507,43 @@ const DEFAULT={
   ],
   booking:{start:'17:00',end:'01:30',max:12,pots:'九宮格、鴛鴦鍋、單鍋'}
 };
+/* 已發佈的內容（public/site-data.js，由後台「下載發佈檔」產生）會當作網站預設值 */
+const SD=window.SITE_DATA||{};if(SD.cfg)Object.assign(DEFAULT,JSON.parse(JSON.stringify(SD.cfg)));
 const CKEY='yph-config-v1',LKEY='yph-logo-v1';
 const clone=o=>JSON.parse(JSON.stringify(o));
 let cfg=clone(DEFAULT);
 try{const v=JSON.parse(localStorage.getItem(CKEY));if(v&&v.brand){if(!v.stores&&Array.isArray(v.info))v.stores=[{id:'s1',name:DEFAULT.stores[0].name,info:v.info}];delete v.info;cfg=Object.assign(clone(DEFAULT),v)}}catch(e){}
 try{const l=JSON.parse(localStorage.getItem(LKEY));if(l&&l.color)cfg.logo=l}catch(e){}
+if(!cfg.logo&&SD.logo)cfg.logo=clone(SD.logo);
 const CH_RANGE=[[0,.16],[.22,.42],[.48,.68],[.74,.99]];
+
+/* 字型：標題 / 內文可在後台「基本資料」切換（Google Fonts，皆支援繁體中文） */
+const FONTS={
+  'noto-serif':{n:'思源宋體（預設標題）',f:'"Noto Serif TC",serif',q:''},
+  'chiron-sung':{n:'昭源宋體（更銳利的宋體）',f:'"Chiron Sung HK","Noto Serif TC",serif',q:'Chiron+Sung+HK:wght@600;900'},
+  'cactus':{n:'仙人掌明體（古典書刊感）',f:'"Cactus Classical Serif","Noto Serif TC",serif',q:'Cactus+Classical+Serif'},
+  'wenkai':{n:'霞鶩文楷（毛筆楷書感）',f:'"LXGW WenKai TC","Noto Serif TC",serif',q:'LXGW+WenKai+TC:wght@400;700'},
+  'iansui':{n:'芫荽（手寫感）',f:'"Iansui","Noto Sans TC",sans-serif',q:'Iansui'},
+  'noto-sans':{n:'思源黑體（預設內文）',f:'"Noto Sans TC",system-ui,sans-serif',q:''},
+  'huninn':{n:'jf open 粉圓（圓體，可愛）',f:'"Huninn","Noto Sans TC",sans-serif',q:'Huninn'}
+};
+const HEAD_FONTS=['noto-serif','chiron-sung','cactus','wenkai','iansui','noto-sans'];
+const BODY_FONTS=['noto-sans','noto-serif','wenkai','huninn','iansui'];
+const applyFonts=()=>{
+  const fo=cfg.fonts||{},h=FONTS[fo.head]||FONTS['noto-serif'],b=FONTS[fo.body]||FONTS['noto-sans'];
+  const r=document.documentElement.style;r.setProperty('--fh',h.f);r.setProperty('--fb',b.f);
+  const q=[...new Set([h.q,b.q].filter(Boolean))];let l=document.getElementById('fontx');
+  if(!q.length){if(l)l.remove();return}
+  const href='https://fonts.googleapis.com/css2?'+q.map(x=>'family='+x).join('&')+'&display=swap';
+  if(!l){l=document.createElement('link');l.id='fontx';l.rel='stylesheet';document.head.appendChild(l)}
+  if(l.href!==href)l.href=href;
+};
 const BROTH_C=['#cfa548','#8c8577','#d9b25e','#a07a34','#6f6a60','#e3c98a'];
 const nl=s=>esc(s).replace(/\n/g,'<br>');
 let cat=0;
 
 const MKEY='yph-menuimgs-v1';
-let menuImgs=[];try{const v=JSON.parse(localStorage.getItem(MKEY));if(Array.isArray(v))menuImgs=v}catch(e){}
+let menuImgs=clone(SD.menuImgs||[]);try{const v=JSON.parse(localStorage.getItem(MKEY));if(Array.isArray(v))menuImgs=v}catch(e){}
 const svgEsc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const samplePages=()=>{
   const pages=[];const cats=cfg.menu.filter(c=>c.items.length);
@@ -514,11 +564,13 @@ const samplePages=()=>{
   return pages;
 };
 const BKEY='yph-brothimgs-v1';
-let brothPh={};try{const v=JSON.parse(localStorage.getItem(BKEY));if(v&&typeof v==='object')brothPh=v}catch(e){}
+let brothPh=clone(SD.brothPh||{});try{const v=JSON.parse(localStorage.getItem(BKEY));if(v&&typeof v==='object')brothPh=v}catch(e){}
 cfg.broths.forEach((b,i)=>{if(!b.id)b.id='b'+i});
+/* 鍋底照片：舊資料是字串，新資料是 {src,cut}（cut＝去背 PNG，不裁圓） */
+const bph=id=>{const v=brothPh[id];return !v?null:typeof v==='string'?{src:v}:v};
 const saveBrothPh=()=>{try{localStorage.setItem(BKEY,JSON.stringify(brothPh));return true}catch(e){return false}};
 const SKEY='yph-storeimgs-v2';
-let storePh={};
+let storePh=clone(SD.storePh||{});
 try{const v=JSON.parse(localStorage.getItem(SKEY));if(v&&typeof v==='object')storePh=v;
   else{const old=JSON.parse(localStorage.getItem('yph-storeimgs-v1'));if(Array.isArray(old)&&old.length)storePh={s1:old}}}catch(e){}
 const saveStorePh=()=>{try{localStorage.setItem(SKEY,JSON.stringify(storePh));return true}catch(e){return false}};
@@ -577,12 +629,13 @@ const toMin=t=>{const [h,m]=String(t||'0:0').split(':').map(Number);return (h||0
 const renderSite=()=>{
   const b={name:cfg.brand.name,seal:cfg.brand.seal,full:cfg.brand.full,footer:cfg.footer,note:cfg.note,brothTitle:cfg.brothTitle,brothText:cfg.brothText,menuText:cfg.menuText,visitTitle:cfg.visitTitle,visitText:cfg.visitText};
   document.querySelectorAll('[data-b]').forEach(el=>{el.textContent=b[el.dataset.b]??''});
+  applyFonts();
   document.title=cfg.brand.full||'火鍋';
   $('#navLogo').alt=$('#footLogo').alt=cfg.brand.full||'首頁';
   const prevOn=[...document.querySelectorAll('.ch')].map(c=>c.classList.contains('on'));
   $('#chaps').innerHTML=cfg.chapters.map((c,i)=>`<div class="ch${i%2?' r':''}${(prevOn.length?prevOn[i]:i===0)?' on':''}" data-a="${CH_RANGE[i][0]}" data-b="${CH_RANGE[i][1]}">${i===0?`<h1 class="sr">${esc(cfg.brand.full)}</h1>`:''}<div class="k">${esc(c.k)}</div>${c.t?`<h2>${nl(c.t)}</h2>`:''}<p>${esc(c.p)}</p></div>`).join('');
   cfg.broths.forEach((b,i)=>{if(!b.id)b.id='b'+i});
-  $('#broths').innerHTML=cfg.broths.map((x,i)=>{const ph=brothPh[x.id];return `<article class="broth${ph?' has-img':''}" style="--c:${BROTH_C[i%BROTH_C.length]}">${ph?`<div class="bimg"><img src="${ph}" alt="${esc(x.n)}"></div>`:''}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="lvl" aria-label="辣度 ${+x.h||0} / 5">${[1,2,3,4,5].map(k=>`<i class="${k<=x.h?'f':''}"></i>`).join('')}</div></article>`}).join('');
+  $('#broths').innerHTML=cfg.broths.map((x,i)=>{const ph=bph(x.id);return `<article class="broth${ph?' has-img':''}" style="--c:${BROTH_C[i%BROTH_C.length]}">${ph?`<div class="bimg${ph.cut?' cut':''}"><img src="${ph.src}" alt="${esc(x.n)}"></div>`:''}<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p><div class="lvl" aria-label="人氣 ${+x.h||0} / 5"><b>人氣</b>${[1,2,3,4,5].map(k=>`<i class="${k<=x.h?'f':''}"></i>`).join('')}</div></article>`}).join('');
   renderMenu();
   renderStores();
 };
@@ -603,6 +656,7 @@ const fld=(label,path,o={})=>{
   const v=getP(cfg,path)??'';
   const attrs=`data-p="${path}"${o.type?` data-ty="${o.type}"`:''}`;
   if(o.area)return `<label${o.cls?` class="${o.cls}"`:''}>${label}<textarea ${attrs} rows="${o.rows||2}">${esc(v)}</textarea></label>`;
+  if(o.str)return `<label>${label}<select ${attrs}>${o.str.map(([k,t])=>`<option value="${k}"${v===k?' selected':''}>${t}</option>`).join('')}</select></label>`;
   if(o.sel)return `<label>${label}<select ${attrs}${' data-ty="num"'}>${o.sel.map(([k,t])=>`<option value="${k}"${+v===k?' selected':''}>${t}</option>`).join('')}</select></label>`;
   return `<label${o.cls?` class="${o.cls}"`:''}>${label}<input ${attrs} value="${esc(v)}"${o.t?` type="${o.t}"`:''}${o.max?` maxlength="${o.max}"`:''}${o.t==='number'?' inputmode="numeric" min="0"':''}></label>`;
 };
@@ -611,13 +665,17 @@ const PANELS={
   basic:()=>`<h2>基本資料</h2><p class="hint">店名會出現在導覽列、頁尾和網頁標題。</p>
     <div class="card"><div class="g2">${fld('店名（導覽列）','brand.name')}${fld('完整名稱（標題、頁尾）','brand.full')}</div>
     <div class="g2">${fld('印章字（1–2 字）','brand.seal',{max:2})}${fld('頁尾文字','footer')}</div>
-    ${fld('示範內容註記（正式上線前清空）','note')}</div>`,
+    </div>
+    <div class="card"><h3>字型</h3><p class="hint" style="margin:0 0 14px">選好後網站馬上換字型，可以按「查看網站」比較。手寫和古典字型檔案較大，第一次開啟會慢一點。</p>
+    <div class="g2">${fld('標題字型（大標、店名、湯溫數字）','fonts.head',{str:HEAD_FONTS.map(k=>[k,FONTS[k].n])})}${fld('內文字型（說明文字、按鈕）','fonts.body',{str:BODY_FONTS.map(k=>[k,FONTS[k].n])})}</div>
+    <div class="fprev" style="margin-top:16px;padding:18px 20px;border:1px solid var(--line);border-radius:12px;background:var(--bg)"><div style="font:900 30px/1.2 var(--fh);color:var(--ink)">養生之道精隨在於「湯」 75°C</div><div style="font:15px/1.7 var(--fb);color:var(--mute);margin-top:8px">堅持天然原湯每日慢火細燉，一人一鍋獨享純粹風味。</div></div></div>`,
   hero:()=>`<h2>開場文案</h2><p class="hint">滾動場景裡依序出現的四段文字。標題可以換行。第一段的標題由浮雕 logo 擔任，可以留空。</p>`+
     cfg.chapters.map((c,i)=>`<div class="card"><h3>第 ${i+1} 段</h3>${fld('小標','chapters.'+i+'.k')}${fld('標題','chapters.'+i+'.t',{area:1})}${fld('內文','chapters.'+i+'.p',{area:1})}</div>`).join(''),
-  broth:()=>`<h2>鍋底</h2><p class="hint">鍋底頁的介紹卡片，最多 12 款。每款可以上傳一張照片，會以圓形顯示在卡片右上角。</p>
+  broth:()=>`<h2>鍋底</h2><p class="hint">鍋底頁的介紹卡片，最多 20 款。每款可以上傳一張照片，會以圓形顯示在卡片右上角。</p>
+    <div class="card">${fld('鍋底頁最下方的小字（不需要可以清空）','note',{area:1})}</div>
     <div class="card">${fld('區塊標題','brothTitle')}${fld('區塊說明','brothText',{area:1})}</div>`+
-    cfg.broths.map((x,i)=>`<div class="card"><h3>鍋底 ${i+1}${tools('broths',i)}</h3><div class="lp"><div class="th" style="width:72px;height:72px;border-radius:50%">${brothPh[x.id]?`<img src="${brothPh[x.id]}" alt="" style="width:72px;height:72px;object-fit:cover">`:'<span style="font-size:12px;color:var(--mute)">無照片</span>'}</div><label class="up">${brothPh[x.id]?'更換照片':'上傳照片'}<input type="file" accept="image/*" class="brothUp" data-b="${esc(x.id)}"></label>${brothPh[x.id]?`<button class="rs" type="button" data-bdel="${esc(x.id)}">移除照片</button>`:''}</div><div class="g2">${fld('名稱','broths.'+i+'.n')}${fld('辣度','broths.'+i+'.h',{sel:[[0,'不辣'],[1,'1 微辣'],[2,'2'],[3,'3 中辣'],[4,'4'],[5,'5 特辣']]})}</div>${fld('說明','broths.'+i+'.d',{area:1})}</div>`).join('')+
-    (cfg.broths.length<12?`<button class="add" type="button" data-act="add" data-l="broths">＋ 新增鍋底</button>`:''),
+    cfg.broths.map((x,i)=>`<div class="card"><h3>鍋底 ${i+1}${tools('broths',i)}</h3><div class="lp"><div class="th" style="width:72px;height:72px;border-radius:50%">${bph(x.id)?`<img src="${bph(x.id).src}" alt="" style="width:72px;height:72px;object-fit:${bph(x.id).cut?'contain':'cover'}">`:'<span style="font-size:12px;color:var(--mute)">無照片</span>'}</div><label class="up">${brothPh[x.id]?'更換照片':'上傳照片'}<input type="file" accept="image/*" class="brothUp" data-b="${esc(x.id)}"></label>${brothPh[x.id]?`<button class="rs" type="button" data-bdel="${esc(x.id)}">移除照片</button>`:''}</div><div class="g2">${fld('名稱','broths.'+i+'.n')}${fld('人氣','broths.'+i+'.h',{sel:[[0,'0 格'],[1,'1 格'],[2,'2 格'],[3,'3 格'],[4,'4 格'],[5,'5 格']]})}</div>${fld('說明','broths.'+i+'.d',{area:1})}</div>`).join('')+
+    (cfg.broths.length<20?`<button class="add" type="button" data-act="add" data-l="broths">＋ 新增鍋底</button>`:''),
   menu:()=>`<h2>菜單</h2><p class="hint">網站的菜單頁會顯示你上傳的菜單圖片。還沒上傳時，會用下方的文字菜單自動排出示範菜單圖。</p>
     <div class="card"><h3>菜單圖片</h3><p class="hint" style="margin:0">建議用 JPG 或 PNG，直式、每頁一張。可以一次選多張，會依序加在最後面。</p>${menuImgs.map((m,i)=>`<div class="lp" style="justify-content:space-between"><div class="lp"><div class="th" style="width:64px;height:88px"><img src="${m.src}" alt="" style="width:60px;height:84px"></div><span>第 ${i+1} 頁</span></div><span class="tools"><button class="ib" type="button" data-mi="up" data-i="${i}" aria-label="上移"${i===0?' disabled':''}>↑</button><button class="ib del" type="button" data-mi="del" data-i="${i}">刪除</button></span></div>`).join('')}<div class="lp"><label class="up">上傳菜單圖片<input type="file" accept="image/*" multiple id="menuUp"></label>${menuImgs.length?'<button class="rs" type="button" data-mi="clear">全部移除，改回示範菜單圖</button>':''}</div><p class="msg" id="menuMsg" role="status"></p></div>
     <h3 style="margin-top:28px;font-size:20px">文字菜單（用來產生示範菜單圖）</h3>
@@ -663,13 +721,16 @@ adm.addEventListener('click',e=>{
   saveCfg();renderSite();renderPanel();
 });
 const saveMenuImgs=()=>{try{localStorage.setItem(MKEY,JSON.stringify(menuImgs));return true}catch(e){return false}};
-const shrink=async(f,M)=>{const u=URL.createObjectURL(f);const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});URL.revokeObjectURL(u);
+const shrink=async(f,M,alpha)=>{const u=URL.createObjectURL(f);const im=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});URL.revokeObjectURL(u);
   const k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
-  let d=c.toDataURL('image/webp',.84);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/jpeg',.84);return d};
+  const x=c.getContext('2d');
+  if(alpha){x.drawImage(im,0,0,c.width,c.height);const D=x.getImageData(0,0,c.width,c.height).data;let cut=false;for(let i=3;i<D.length;i+=16)if(D[i]<250){cut=true;break}
+    if(cut){let d=c.toDataURL('image/webp',.88);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/png');return{src:d,cut:1}}}
+  x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+  let d=c.toDataURL('image/webp',.84);if(!d.startsWith('data:image/webp'))d=c.toDataURL('image/jpeg',.84);return alpha?{src:d}:d};
 adm.addEventListener('change',async e=>{
   const t=e.target;if(!t.classList.contains('brothUp'))return;const id=t.dataset.b,f=t.files[0];t.value='';if(!f)return;
-  try{brothPh[id]=await shrink(f,600)}catch(err){$('#admSt').textContent='這張照片讀不出來，請換 JPG 或 PNG';return}
+  try{brothPh[id]=await shrink(f,600,true)}catch(err){$('#admSt').textContent='這張照片讀不出來，請換 JPG 或 PNG';return}
   $('#admSt').textContent=saveBrothPh()?`已儲存 ${stamp()}`:'已套用，但圖片太大，重新整理後不會保留';renderSite();renderPanel();
 });
 adm.addEventListener('click',e=>{const b=e.target.closest('[data-bdel]');if(!b)return;delete brothPh[b.dataset.bdel];saveBrothPh();renderSite();renderPanel();$('#admSt').textContent=`已儲存 ${stamp()}`});
@@ -709,9 +770,9 @@ $('#bkApply').addEventListener('click',()=>{
 });
 $('#rsAll').addEventListener('click',()=>{$('#rsYes').hidden=false});
 $('#rsYes').addEventListener('click',()=>{
-  try{localStorage.removeItem(CKEY);localStorage.removeItem(LKEY);localStorage.removeItem('yph-assets-v1');localStorage.removeItem(MKEY);localStorage.removeItem(SKEY);localStorage.removeItem('yph-navlogo-v1');setNav('');localStorage.removeItem(BKEY);brothPh={};localStorage.removeItem('yph-storeimgs-v1')}catch(e){}
-  menuImgs=[];storePh={};
-  cfg=clone(DEFAULT);assets={map:{},pool:[]};GL3.models={};idb.clear().catch(()=>{});kindCfg=defKinds();saveKinds();buildFloaters();loadPresets();POT.setModel(null);try{localStorage.removeItem('yph-pot-glb')}catch(e){}applyAssets();renderSite();setLogo({color:'logo-color.webp',normal:'logo-normal.webp',side:'logo-side.webp',r:864/1024});
+  try{localStorage.removeItem(CKEY);localStorage.removeItem(LKEY);localStorage.removeItem('yph-assets-v1');localStorage.removeItem(MKEY);localStorage.removeItem(SKEY);localStorage.removeItem('yph-navlogo-v1');setNav('');localStorage.removeItem(BKEY);brothPh=clone(SD.brothPh||{});localStorage.removeItem('yph-storeimgs-v1')}catch(e){}
+  menuImgs=clone(SD.menuImgs||[]);storePh=clone(SD.storePh||{});
+  cfg=clone(DEFAULT);if(SD.logo)cfg.logo=clone(SD.logo);assets={map:{},pool:[]};GL3.models={};idb.clear().catch(()=>{});kindCfg=defKinds();saveKinds();buildFloaters();loadPresets();POT.setModel(null);try{localStorage.removeItem('yph-pot-glb')}catch(e){}applyAssets();renderSite();setLogo(SD.logo||{color:'logo-color.webp',normal:'logo-normal.webp',side:'logo-side.webp',r:864/1024});
   $('#rsYes').hidden=true;$('#admSt').textContent=`已還原預設 ${stamp()}`;
 });
 
@@ -764,10 +825,60 @@ $('#logoUp').addEventListener('change',async e=>{
     try{localStorage.setItem(LKEY,JSON.stringify(L));$('#logoMsg').textContent='已更新，按「查看網站」看效果。'}catch(err){$('#logoMsg').textContent='已套用，但圖片太大，重新整理後不會保留。'}}
   catch(err){$('#logoMsg').textContent='讀不出 logo，請換一張背景單純的 PNG 或 JPG。'}
 });
+
+/* 發佈檔：把這台瀏覽器裡的修改打包成 zip（public/site-data.js + public/media + public/models/custom） */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
+const makeZip=files=>{
+  const enc=new TextEncoder(),parts=[],cd=[];let off=0;
+  const d=new Date(),dt=((d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1))&0xFFFF,dd=(((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate())&0xFFFF;
+  for(const [name,data] of files){
+    const nm=enc.encode(name),crc=CRC(data),h=new DataView(new ArrayBuffer(30));
+    [[0,0x04034b50,4],[4,20,2],[6,0x0800,2],[8,0,2],[10,dt,2],[12,dd,2],[14,crc,4],[18,data.length,4],[22,data.length,4],[26,nm.length,2],[28,0,2]].forEach(([o,v,l])=>l===4?h.setUint32(o,v,true):h.setUint16(o,v,true));
+    parts.push(new Uint8Array(h.buffer),nm,data);
+    const c=new DataView(new ArrayBuffer(46));
+    [[0,0x02014b50,4],[4,20,2],[6,20,2],[8,0x0800,2],[10,0,2],[12,dt,2],[14,dd,2],[16,crc,4],[20,data.length,4],[24,data.length,4],[28,nm.length,2],[30,0,2],[32,0,2],[34,0,2],[36,0,2],[38,0,4],[42,off,4]].forEach(([o,v,l])=>l===4?c.setUint32(o,v,true):c.setUint16(o,v,true));
+    cd.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+data.length;
+  }
+  const cdLen=cd.reduce((s,a)=>s+a.length,0),e=new DataView(new ArrayBuffer(22));
+  [[0,0x06054b50,4],[8,files.length,2],[10,files.length,2],[12,cdLen,4],[16,off,4]].forEach(([o,v,l])=>l===4?e.setUint32(o,v,true):e.setUint16(o,v,true));
+  return new Blob([...parts,...cd,new Uint8Array(e.buffer)],{type:'application/zip'});
+};
+const buildPublish=async()=>{
+  const files=[],enc=new TextEncoder(),safe=x=>String(x).replace(/[^\w-]/g,'_');
+  const extOf=u=>{const m=/^data:image\/([\w+]+)/.exec(u);return m?({jpeg:'jpg','svg+xml':'svg'}[m[1]]||m[1]):'bin'};
+  const put=async(u,base)=>{if(typeof u!=='string'||!/^(data|blob):/.test(u))return u;const p=`media/${safe(base)}.${extOf(u)}`;files.push(['public/'+p,new Uint8Array(await(await fetch(u)).arrayBuffer())]);return p};
+  const {logo,...rest}=cfg,data={v:1,saved:new Date().toISOString(),cfg:clone(rest)};
+  if(logo){data.logo={...logo};for(const k of ['color','normal','side'])data.logo[k]=await put(logo[k],'logo-'+k)}
+  data.menuImgs=[];for(const [i,m] of menuImgs.entries())data.menuImgs.push({...m,src:await put(m.src,'menu-'+(i+1))});
+  data.brothPh={};for(const id in brothPh)if(cfg.broths.some(b=>b.id===id)){const v=bph(id);data.brothPh[id]={...v,src:await put(v.src,'broth-'+id)}}
+  data.storePh={};for(const id in storePh){if(!cfg.stores.some(s=>s.id===id))continue;data.storePh[id]=[];for(const [j,ph] of (storePh[id]||[]).entries())data.storePh[id].push({...ph,src:await put(ph.src,`store-${id}-${j+1}`)})}
+  let nav=null;try{nav=localStorage.getItem(NKEY)}catch(e){}if(nav)data.navLogo=await put(nav,'nav-logo');else if(SD.navLogo)data.navLogo=SD.navLogo;
+  data.kinds=[];
+  for(const k of kindCfg){
+    const a=assets.map[k.id],base={id:k.id,name:k.name,count:k.count,size:k.size};
+    if(a&&a.glb){let buf=null;try{buf=await idb.get(a.k||k.id)}catch(e){}
+      if(buf){const p=`models/custom/${safe(k.id)}.glb`;files.push(['public/'+p,new Uint8Array(buf)]);data.kinds.push({...base,url:p});continue}}
+    else if(a&&a.src){data.kinds.push({...base,img:await put(a.src,'float-'+k.id),r:a.r||1});continue}
+    data.kinds.push({...k});
+  }
+  let pot=false;try{pot=localStorage.getItem('yph-pot-glb')==='1'}catch(e){}
+  if(pot){let buf=null;try{buf=await idb.get('pot')}catch(e){}if(buf){files.push(['public/models/custom/pot.glb',new Uint8Array(buf)]);data.pot='models/custom/pot.glb'}}
+  else if(SD.pot)data.pot=SD.pot;
+  files.unshift(['public/site-data.js',enc.encode('/* 一品香火鍋：已發佈的網站內容（由後台「下載發佈檔」產生，請勿手動修改） */\nwindow.SITE_DATA='+JSON.stringify(data)+';\n')]);
+  files.push(['上傳說明.txt',enc.encode('1. 打開 GitHub 的 salary 專案首頁。\n2. 按 Add file → Upload files。\n3. 把這個資料夾裡的「public」資料夾整個拖進去（不是拖裡面的檔案）。\n4. 按 Commit changes，等 Vercel 部署完成（約 1 分鐘）。\n5. 用無痕視窗打開正式網址確認。\n\n之後每次在後台改完，重新下載發佈檔、重複上面步驟即可。舊的圖片會被同名新檔覆蓋。\n')]);
+  return{blob:makeZip(files),n:files.length-2,size:files.reduce((s,f)=>s+f[1].length,0)};
+};
+$('#pubZip').addEventListener('click',async()=>{
+  const m=t=>$('#pubMsg').textContent=t;m('打包中…');
+  try{const {blob,n,size}=await buildPublish();const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='yipinxiang-publish.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+    m(`已下載 yipinxiang-publish.zip（${n} 個圖片／模型，共 ${(size/1048576).toFixed(1)} MB）。解壓縮後把 public 資料夾拖進 GitHub 上傳。`)}
+  catch(e){m('打包失敗：'+(e&&e.message||e))}
+});
 /* nav logo */
 ['#navLogo','#footLogo'].forEach(q=>{const im=$(q);im.addEventListener('error',()=>{if(im.dataset.fb)return;im.dataset.fb=1;im.style.display='none';const t=document.createElement('span');t.className='brandtxt';t.textContent=cfg.brand.full||'一品香火鍋';im.after(t)});im.addEventListener('load',()=>{if(!im.dataset.fb)return;delete im.dataset.fb;im.style.display='';const n=im.nextElementSibling;if(n&&n.classList.contains('brandtxt'))n.remove()});if(im.complete&&!im.naturalWidth&&im.src)im.dispatchEvent(new Event('error'))});
 const NKEY='yph-navlogo-v1';
-const setNav=src=>{$('#navLogo').src=src||'logo-color.webp';$('#footLogo').src=src||'logo-color.webp';$('#navTh').src=src||'logo-color.webp'};
+const setNav=src=>{src=src||SD.navLogo||'logo-color.webp';$('#navLogo').src=src;$('#footLogo').src=src;$('#navTh').src=src};
+if(SD.navLogo)setNav('');
 try{const v=localStorage.getItem(NKEY);if(v)setNav(v)}catch(e){}
 $('#navUp').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;const m=t=>$('#navMsg').textContent=t;m('處理中…');
@@ -789,8 +900,8 @@ $('#navUp').addEventListener('change',async e=>{
 });
 $('#navReset').addEventListener('click',()=>{try{localStorage.removeItem(NKEY)}catch(e){}setNav('');$('#navMsg').textContent='已還原預設 logo。'});
 $('#logoReset').addEventListener('click',()=>{
-  delete cfg.logo;try{localStorage.removeItem(LKEY)}catch(e){}
-  setLogo({color:'logo-color.webp',normal:'logo-normal.webp',side:'logo-side.webp',r:864/1024});
+  delete cfg.logo;if(SD.logo)cfg.logo=clone(SD.logo);try{localStorage.removeItem(LKEY)}catch(e){}
+  setLogo(SD.logo||{color:'logo-color.webp',normal:'logo-normal.webp',side:'logo-side.webp',r:864/1024});
   $('#logoTh').innerHTML='<img src="logo-color.webp" alt="目前的 logo">';$('#logoMsg').textContent='已還原預設 logo。';
 });
 const VIEWS={'#broth':'broth','#menu':'menu','#visit':'visit'};
@@ -828,7 +939,7 @@ const PRESET_KINDS=[
   {id:'chili',name:'辣椒',b:'chili',count:14,size:1},
   {id:'pepper',name:'花椒',b:'pepper',count:8,size:1}
 ];
-const defKinds=()=>PRESET_KINDS.map(k=>({...k}));
+const defKinds=()=>(SD.kinds||PRESET_KINDS).map(k=>({...k}));
 let kindCfg=defKinds();try{const v=JSON.parse(localStorage.getItem(KCKEY));if(Array.isArray(v))kindCfg=v}catch(e){}
 const saveKinds=()=>{try{localStorage.setItem(KCKEY,JSON.stringify(kindCfg))}catch(e){}};
 const buildFloaters=()=>{
@@ -876,7 +987,7 @@ const parseGLB=(buf,size=1.55)=>new Promise((ok,no)=>{
     const o=g.scene||g.scenes[0];const box=new THREE.Box3().setFromObject(o);
     const sz=box.getSize(new THREE.Vector3()),c=box.getCenter(new THREE.Vector3());
     const m=Math.max(sz.x,sz.y,sz.z);if(!isFinite(m)||m<=0){no(new Error('empty'));return}
-    o.position.sub(c);const piv=new THREE.Group();piv.add(o);piv.scale.setScalar(size/m);ok(piv);
+    o.position.sub(c);const piv=new THREE.Group();piv.add(o);piv.scale.setScalar(size/m);piv.userData.model=o;ok(piv);
   },no);
 });
 const glShow=m=>{if(GL3.cur!==m){if(GL3.cur)GL3.sc.remove(GL3.cur);GL3.sc.add(m);GL3.cur=m}};
@@ -1029,8 +1140,18 @@ const POT={render:null,setModel:()=>{}};
   if(T.RoomEnvironment){const pm=new T.PMREMGenerator(rd);sc.environment=pm.fromScene(new T.RoomEnvironment(),.04).texture;built.traverse(m=>{if(m.isMesh)m.material.envMapIntensity=.35})}
   let defPot=null;
   POT.setModel=m=>{sc.remove(cur);cur=m||defPot||built;sc.add(cur)};
-  POT.setDefault=m=>{defPot=m;m.traverse(x=>{if(x.isMesh&&x.material){x.material.envMapIntensity=.55;x.material.roughness=Math.max(x.material.roughness,.3)}});m.position.y=.4};
+  POT.setDefault=m=>{defPot=m;
+    /* 只調整反光強度：鍋身與食材材質本身（含頂點顏色）不替換 */
+    m.traverse(x=>{if(!x.isMesh||!x.material)return;if(x.material.name==='Gold_Pot'){x.material.envMapIntensity=.55;x.material.roughness=Math.max(x.material.roughness,.3)}if(x.material.name==='Food')x.material.envMapIntensity=.35});
+    m.position.y=.9;
+    /* 滾湯特效（boilingEffect.js）：加在模型本地座標底下 */
+    if(POT.fx){POT.fx.dispose();POT.fx=null}
+    if(window.createBoilingEffect&&m.userData.model)try{POT.fx=createBoilingEffect(m.userData.model)}catch(e){}
+  };
+  let lastT=0;
   POT.render=(t,dz)=>{
+    const dt=lastT?t-lastT:0;lastT=t;
+    if(POT.fx&&cur===defPot)POT.fx.update(dt,Math.max(0,Math.min(1,1-(dz-1100)/2600)));
     frame++;if(dz>3800&&frame%3)return;
     cur.rotation.y=t*.07;
     if(cur===built){
@@ -1043,7 +1164,8 @@ const POT={render:null,setModel:()=>{}};
 })();
 /* 終點火鍋預設：public/models/logo.glb（一品香 3D 金色火鍋） */
 (async()=>{let on=false;try{on=localStorage.getItem('yph-pot-glb')==='1'}catch(e){}
-  if(!on&&POT.setDefault&&initGL3()){try{const r=await fetch('models/logo.glb');if(r.ok){const m=await parseGLB(await r.arrayBuffer(),7.2);POT.setDefault(m);POT.setModel(null)}}catch(e){}}
+  if(!on&&POT.setDefault&&initGL3()){try{let r=await fetch('models/pot.glb');if(!r.ok)r=await fetch('models/logo.glb');if(r.ok){const m=await parseGLB(await r.arrayBuffer(),5.4);POT.setDefault(m);POT.setModel(null)}}catch(e){}
+    if(SD.pot){try{const r2=await fetch(SD.pot);if(r2.ok)POT.setModel(await parseGLB(await r2.arrayBuffer(),8.4))}catch(e){}}}
   if(!on||!initGL3())return;try{const buf=await idb.get('pot');if(buf)POT.setModel(await parseGLB(buf,8.4))}catch(e){}})();
 $('#potUp').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;const m=t=>$('#potMsg').textContent=t;
